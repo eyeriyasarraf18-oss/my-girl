@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Girl 🎀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="magic-container"></div> <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
+
+    <div class="main-card">
+        <div id="stage1" class="stage active">
+            <h1 class="cursive-text">Happy Galentine's Day! 🎀</h1>
+            <p>Ready for your surprise?</p>
+            <button onclick="nextStage(2)">Open My Heart ✨</button>
+        </div>
+
+        <div id="stage2" class="stage">
+            <div class="bouquet-icon">💐</div>
+            <h2 class="cursive-text">If he won't, I WILL.</h2>
+            <p>You deserve the world and then some.</p>
+            <button onclick="nextStage(3)">See Your Note 💌</button>
+        </div>
+
+        <div id="stage3" class="stage">
+            <h2 class="cursive-text">My Dearest Bestie,</h2>
+            <div class="note-box">
+                <p>To the girl who has been my rock, my closet-sharer, and my late-night therapist: You are the main character of this life. Thank you for being the 'she' to my 'nan'. I love you more than iced coffee and sunset drives combined.</p>
+            </div>
+            <button onclick="nextStage(4)">One Last Thing... 🥂</button>
+        </div>
+
+        <div id="stage4" class="stage">
+            <div class="cheers-icon">🥂✨👯‍♀️</div>
+            <h2 class="cursive-text">Cheers to Us!</h2>
+            <p>To a lifetime of matching outfits and judging people silently together. You'll always be my girl.</p>
+            <button onclick="restart()">Restart the Magic 🎀</button>
+        </div>
+    </div>
+
+    <script>
+        function nextStage(stageNum) {
+            // Hide all stages
+            document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+            // Show current stage
+            document.getElementById('stage' + stageNum).classList.add('active');
+
+            if(stageNum === 1) {
+                openCurtains();
+            }
+            createShower();
+        }
+
+        function openCurtains() {
+            document.querySelector('.curtain-left').style.transform = 'translateX(-100%)';
+            document.querySelector('.curtain-right').style.transform = 'translateX(100%)';
+        }
+
+        function createShower() {
+            const container = document.getElementById('magic-container');
+            const items = ['🎀', '🌹', '💖', '✨', '🎀'];
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-item';
+                element.innerText = items[Math.floor(Math.random() * items.length)];
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                container.appendChild(element);
+                setTimeout(() => element.remove(), 5000);
+            }
+        }
+
+        function restart() {
+            location.reload();
+        }
+
+        // Start by opening curtains
+        setTimeout(openCurtains, 500);
+    </script>
+</body>
+</html>
